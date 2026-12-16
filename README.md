@@ -1,5 +1,7 @@
 # tri-model-flow
 
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [Español](README.es.md)
+
 在一个 Agent 会话中协同 Claude Code、Antigravity 和 Codex。Claude Code 与 Antigravity 分别调研，Antigravity 实现和测试，Codex 审查方案和代码。协调者负责汇总、判断验收结果和发起返工。本项目是一个 Agent Skill，工作流定义见 [SKILL.md](SKILL.md)。
 
 ## 环境要求
