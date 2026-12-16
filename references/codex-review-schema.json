@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "first_principles_check",
+    "requirement_alignment",
+    "ux_assessment",
+    "findings"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "NEEDS_REVISION"],
+      "description": "findings 中只要有任何 P0 或 P1，必须返回 NEEDS_REVISION。非阻断建议归入 P2，只有 P2 或 findings 为空时返回 PASS。"
+    },
+    "summary": {
+      "type": "string",
+      "description": "本次审查的核心结论摘要（简体中文，简明扼要）。"
+    },
+    "first_principles_check": {
+      "type": "string",
+      "description": "第一性原理审视：当前方案或代码是否直击问题本质、有无根本性逻辑矛盾，或是否存在明显更简捷直接的解法。"
+    },
+    "requirement_alignment": {
+      "type": "string",
+      "description": "需求契合度审视：对照原始需求与用户历轮补充结论，检查是否存在漏项、做偏或隐性违背。"
+    },
+    "ux_assessment": {
+      "type": "string",
+      "description": "用户体验与边界审视：检查交互闭环、加载与错误态反馈、边界输入表现及性能体感。"
+    },
+    "findings": {
+      "type": "array",
+      "description": "具体发现的问题列表；若无可报告问题则为空数组。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "dimension",
+          "title",
+          "location",
+          "evidence",
+          "suggestion"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "问题编号，例如 F-01、F-02。"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2"],
+            "description": "P0=阻断级(逻辑错误/需求漏做/崩溃或安全漏洞/主链路UX断裂)；P1=重要级(高概率边界异常/明显交互卡点或性能隐患)；P2=次要级(风格偏好/假设性未来扩展/极低概率防御冗余)。"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": ["first_principles", "requirement", "ux", "correctness", "architecture"],
+            "description": "问题所属审查维度。"
+          },
+          "title": {
+            "type": "string",
+            "description": "一句话问题标题。"
+          },
+          "location": {
+            "type": "string",
+            "description": "涉及的代码文件路径与行号，或技术方案的具体章节。"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "基于真实代码库现状或方案文本的客观证据链，严禁脱离上下文凭空臆测。"
+          },
+          "suggestion": {
+            "type": "string",
+            "description": "最小化、克制、不引入过度抽象或冗余防御的改进建议。"
+          }
+        }
+      }
+    }
+  }
+}

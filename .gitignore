@@ -1,0 +1,19 @@
+# Per-run inputs, reports, session records and logs
+.runtime/
+sessions/
+sessions.json
+01-brief.md
+02-plan.md
+03-review-log.md
+04-checks.md
+*-r[0-9]*
+*.invalid.json
+*.log
+scratch/
+
+# Local credentials and editor files
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
